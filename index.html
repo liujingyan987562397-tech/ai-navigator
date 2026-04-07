@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Insight Navigator - 终极合体典藏版</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ============================================
+     钉钉极简设计系统 (来自 V3.0) + V2.0 深度排版
+    ============================================ */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --blue-50: #eef3ff;
+      --blue-100: #d9e4ff;
+      --blue-400: #5b8fff;
+      --blue-500: #2f6bff;
+      --blue-600: #1a56e6;
+      --blue-700: #0f40bf;
+      --gray-25: #fafbfc;
+      --gray-50: #f5f6f8;
+      --gray-100: #ebedf0;
+      --gray-200: #dcdfe6;
+      --gray-300: #c0c4cc;
+      --gray-400: #909399;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-800: #1f2937;
+      --gray-900: #111827;
+      --green: #00b578;
+      --orange: #ff8f1f;
+      --red: #ff4d4f;
+      --purple: #8b5cf6;
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --sidebar-bg: #ffffff;
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, .05);
+      --radius: 8px;
+      --radius-lg: 12px;
+      --sidebar-w: 304px;
+      --transition: all .2s ease;
+    }
+
+    html {
+      font-size: 14px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--gray-800);
+      min-height: 100vh;
+      line-height: 1.6;
+      display: flex;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--gray-200);
+      border-radius: 3px;
+    }
+
+    /* --- Sidebar (V3.0) --- */
+    .sidebar {
+      width: var(--sidebar-w);
+      min-width: var(--sidebar-w);
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--gray-100);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 10;
+    }
+
+    .sidebar-brand {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--gray-100);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius);
+      background: var(--blue-500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .brand-text h1 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gray-900);
+    }
+
+    .brand-text p {
+      font-size: .7rem;
+      color: var(--gray-400);
+    }
+
+    .sb-section {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .sb-label {
+      font-size: .7rem;
+      font-weight: 600;
+      color: var(--gray-400);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sb-label svg {
+      width: 14px;
+      height: 14px;
+      opacity: .6;
+    }
+
+    .field label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--gray-600);
+      margin-bottom: 6px;
+    }
+
+    select {
+      width: 100%;
+      padding: 9px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      color: var(--gray-800);
+      font-size: .85rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    select:focus {
+      border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px var(--blue-50);
+    }
+
+    .slider-group {
+      margin-bottom: 16px;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--gray-600);
+    }
+
+    .slider-value {
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--blue-500);
+      background: var(--blue-50);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 4px;
+      -webkit-appearance: none;
+      background: var(--gray-200);
+      border-radius: 2px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--blue-500);
+      border: 3px solid #fff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+    }
+
+    .connect-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+    }
+
+    .connect-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .connect-info {
+      flex: 1;
+    }
+
+    .connect-name {
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--gray-700);
+    }
+
+    .connect-id {
+      font-size: .7rem;
+      color: var(--gray-400);
+      margin-top: 1px;
+    }
+
+    .connect-btn {
+      padding: 5px 14px;
+      border-radius: 6px;
+      font-size: .75rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      background: var(--blue-500);
+      color: #fff;
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: .8rem;
+      color: var(--gray-600);
+    }
+
+    .toggle {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      background: var(--gray-200);
+      border-radius: 11px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      transition: var(--transition);
+    }
+
+    .toggle.on {
+      background: var(--blue-500);
+    }
+
+    .toggle.on::after {
+      transform: translateX(18px);
+    }
+
+    /* --- 新增：情报源管理模块样式 --- */
+    .source-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .source-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 20px;
+      font-size: .75rem;
+      color: var(--gray-600);
+      transition: var(--transition);
+    }
+
+    .source-tag:hover {
+      border-color: var(--blue-500);
+      background: var(--blue-50);
+    }
+
+    .source-tag .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .source-tag .new-badge {
+      font-size: .6rem;
+      color: var(--blue-500);
+      background: #fff;
+      border: 1px solid var(--blue-100);
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-weight: bold;
+      margin-left: 2px;
+    }
+
+    .source-tag .remove {
+      cursor: pointer;
+      color: var(--gray-400);
+      margin-left: 2px;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .source-tag .remove:hover {
+      color: var(--red);
+    }
+
+    .add-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .add-input {
+      flex: 1;
+      padding: 7px 10px;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      font-size: .8rem;
+      outline: none;
+      transition: var(--transition);
+      background: var(--gray-50);
+    }
+
+    .add-input:focus {
+      border-color: var(--blue-500);
+      background: #fff;
+    }
+
+    .add-btn {
+      padding: 7px 14px;
+      background: var(--blue-500);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .add-btn:hover {
+      background: var(--blue-600);
+    }
+
+    /* --- Main Content --- */
+    .main {
+      flex: 1;
+      padding: 28px 40px 60px;
+      overflow-y: auto;
+    }
+
+    .main-header {
+      margin-bottom: 28px;
+    }
+
+    .main-header h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .role-hint {
+      margin-top: 12px;
+      padding: 10px 16px;
+      background: var(--blue-50);
+      border-radius: var(--radius);
+      font-size: .8rem;
+      color: var(--blue-600);
+      border: 1px solid var(--blue-100);
+    }
+
+    /* --- V3.0 Cards + V2.0 Content --- */
+    .b-card {
+      background: var(--surface);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 20px;
+      position: relative;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    .b-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+    }
+
+    .tier-s::before {
+      background: var(--red);
+    }
+
+    .tier-b::before {
+      background: var(--blue-500);
+    }
+
+    .tier-g::before {
+      background: var(--green);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .source-link {
+      font-size: 12px;
+      color: var(--blue-500);
+      text-decoration: none;
+      border: 1px solid var(--blue-100);
+      padding: 4px 10px;
+      border-radius: 6px;
+      transition: 0.2s;
+      white-space: nowrap;
+      font-weight: 500;
+      background: #fff;
+    }
+
+    .source-link:hover {
+      background-color: var(--blue-50);
+      border-color: var(--blue-500);
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--gray-900);
+      margin-bottom: 8px;
+    }
+
+    .tier-badge {
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: .75rem;
+      font-weight: 700;
+      width: fit-content;
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+
+    .tier-badge.s {
+      background: #fff1f0;
+      color: var(--red);
+    }
+
+    .tier-badge.b {
+      background: var(--blue-50);
+      color: var(--blue-500);
+    }
+
+    .card-score-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: .8rem;
+      color: var(--gray-500);
+    }
+
+    .score-track {
+      flex: 1;
+      height: 6px;
+      background: var(--gray-100);
+      border-radius: 3px;
+    }
+
+    .score-fill {
+      height: 100%;
+      background: var(--blue-500);
+      border-radius: 3px;
+      transition: width 0.5s;
+    }
+
+    /* --- V2.0 Specific Elements Adapted to V3.0 --- */
+    h4 {
+      font-size: 1rem;
+      color: var(--gray-900);
+      margin: 24px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    p,
+    ul {
+      font-size: 14px;
+      color: var(--gray-700);
+      line-height: 1.7;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 16px;
+    }
+
+    .alert-box {
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      margin: 16px 0;
+      font-size: 14px;
+      line-height: 1.6;
+      border-left: 4px solid;
+      background: var(--gray-50);
+    }
+
+    .alert-red {
+      border-color: var(--red);
+      background: #fff1f0;
+      color: #cf1322;
+    }
+
+    .alert-purple {
+      border-color: var(--purple);
+      background: #f9f0ff;
+      color: #531dab;
+    }
+
+    .alert-orange {
+      border-color: var(--orange);
+      background: #fff7e6;
+      color: #d46b08;
+    }
+
+    .alert-blue {
+      border-color: var(--blue-500);
+      background: var(--blue-50);
+      color: var(--blue-700);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      font-size: 14px;
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--gray-200);
+      padding: 12px 16px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--gray-50);
+      color: var(--gray-600);
+      font-weight: 600;
+    }
+
+    .highlight-row {
+      background-color: #fff1f0;
+    }
+
+    /* 突出高危 */
+    .badge-p0 {
+      background: var(--red);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    .pm-take {
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: var(--blue-50);
+      border-radius: var(--radius);
+      font-size: 14px;
+      color: var(--blue-700);
+      border-left: 3px solid var(--blue-500);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .guide-item {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .guide-item h5 {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .risk h5 {
+      color: var(--red);
+    }
+
+    .opp h5 {
+      color: var(--green);
+    }
+
+    /* --- V3.0 Sentiment Panel --- */
+    .sentiment-panel {
+      margin: 16px 0;
+      padding: 16px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+    }
+
+    .sentiment-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .sentiment-row .emoji {
+      min-width: 20px;
+    }
+
+    .sentiment-row .label {
+      min-width: 40px;
+      color: var(--gray-600);
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 6px;
+      background: var(--gray-200);
+      border-radius: 3px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 3px;
+    }
+
+    .pct {
+      min-width: 32px;
+      font-family: monospace;
+      color: var(--gray-500);
+      text-align: right;
+    }
+
+    /* --- V3.0 Anti-Bubble --- */
+    .bubble-break {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border-top: 4px solid var(--purple);
+    }
+
+    .bubble-item {
+      padding: 16px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      margin-top: 12px;
+      border-left: 3px solid var(--purple);
+    }
+
+    .contra-tag {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--purple);
+      background: #f9f0ff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-top: 8px;
+    }
+
+    /* --- 新增：Word Cloud 词云模块 --- */
+    .word-cloud-section {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border-top: 4px solid var(--blue-400);
+    }
+
+    .word-cloud-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 20px;
+      background: var(--gray-50);
+      border-radius: var(--radius);
+      border: 1px dashed var(--gray-300);
+      min-height: 150px;
+    }
+
+    .word-item {
+      transition: transform 0.3s, text-shadow 0.3s;
+      cursor: crosshair;
+      user-select: none;
+    }
+
+    .word-item:hover {
+      transform: scale(1.15);
+      text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      z-index: 2;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 12px 20px;
+      background: var(--gray-800);
+      color: #fff;
+      border-radius: var(--radius);
+      font-size: 14px;
+      z-index: 9999;
+      box-shadow: var(--shadow-md);
+      transition: opacity 0.3s;
+    }
+
+    /* --- 授权扫码弹窗 (Modal) --- */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-content {
+      background: var(--surface);
+      width: 360px;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      transform: translateY(20px);
+      transition: transform 0.3s;
+      position: relative;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      cursor: pointer;
+      color: var(--gray-400);
+      font-size: 1.5rem;
+      line-height: 1;
+      border: none;
+      background: transparent;
+    }
+
+    .modal-close:hover {
+      color: var(--gray-800);
+    }
+
+    .qr-placeholder {
+      width: 200px;
+      height: 200px;
+      background: var(--gray-50);
+      border: 2px dashed var(--gray-300);
+      border-radius: var(--radius);
+      margin: 20px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: var(--gray-500);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .qr-placeholder:hover {
+      border-color: var(--blue-500);
+      color: var(--blue-500);
+      background: var(--blue-50);
+    }
+
+    .qr-placeholder svg {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==========================================
+       左侧导航栏 (V3.0 完美保留)
+  ========================================== -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">AI</div>
+      <div class="brand-text">
+        <h1>Insight Navigator</h1>
+        <p>V4.0 · Ultimate Edition</p>
+      </div>
+    </div>
+
+    <!-- 身份角色 -->
+    <div class="sb-section">
+      <div class="sb-label">👤 身份角色</div>
+      <div class="field">
+        <label>选择你的视角</label>
+        <select id="roleSelect" onchange="onRoleChange(this.value)">
+          <option value="pm" selected>📋 AI产品经理 (心理学背景)</option>
+          <option value="tech">⚙️ 技术负责人</option>
+          <option value="investor">💰 投资人</option>
+          <option value="security">🛡️ 安全分析师</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 智能权重 -->
+    <div class="sb-section">
+      <div class="sb-label">🎚️ 智能权重</div>
+      <div class="slider-group">
+        <div class="slider-header"><span>🔒 安全泄露</span><span class="slider-value" id="val-sec">0.9</span></div>
+        <input type="range" id="w-sec" min="0" max="100" value="90" oninput="updateScore('sec', this.value)">
+      </div>
+      <div class="slider-group">
+        <div class="slider-header"><span>🧠 产品逻辑</span><span class="slider-value" id="val-prod">0.8</span></div>
+        <input type="range" id="w-prod" min="0" max="100" value="80" oninput="updateScore('prod', this.value)">
+      </div>
+      <div class="slider-group">
+        <div class="slider-header"><span>💡 用户心理</span><span class="slider-value" id="val-psy">0.7</span></div>
+        <input type="range" id="w-psy" min="0" max="100" value="70" oninput="updateScore('psy', this.value)">
+      </div>
+    </div>
+
+    <!-- 社交接入 -->
+    <div class="sb-section">
+      <div class="sb-label">🔗 社交账号接入</div>
+      <div class="connect-item">
+        <div class="connect-icon" style="background:#07c16020; color:#07c160">💬</div>
+        <div class="connect-info">
+          <div class="connect-name">微信公众号</div>
+          <div class="connect-id" id="id-wechat">未授权</div>
+        </div>
+        <button class="connect-btn" id="btn-wechat" onclick="handleConnect('wechat')">Connect</button>
+      </div>
+      <div class="connect-item">
+        <div class="connect-icon" style="background:#16161820; color:#161618">🎵</div>
+        <div class="connect-info">
+          <div class="connect-name">抖音账号</div>
+          <div class="connect-id" id="id-douyin">未授权</div>
+        </div>
+        <button class="connect-btn" id="btn-douyin" onclick="handleConnect('douyin')">Connect</button>
+      </div>
+    </div>
+
+    <!-- 情报源管理模块 -->
+    <div class="sb-section">
+      <div class="sb-label">📡 情报源配置</div>
+      <div class="source-tags" id="sourceTags">
+        <span class="source-tag"><span class="dot"></span>36氪AI<span class="remove"
+            onclick="removeSource(this)">×</span></span>
+        <span class="source-tag"><span class="dot"></span>即刻AI热榜<span class="remove"
+            onclick="removeSource(this)">×</span></span>
+        <span class="source-tag"><span class="dot"></span>TechCrunch<span class="remove"
+            onclick="removeSource(this)">×</span></span>
+      </div>
+      <div class="add-row">
+        <input class="add-input" id="newSourceInput" placeholder="输入网址(如 news.sina.cn)..."
+          onkeydown="if(event.key==='Enter')addSource()">
+        <button class="add-btn" onclick="addSource()">添加</button>
+      </div>
+    </div>
+
+    <!-- 显示设置 -->
+    <div class="sb-section">
+      <div class="sb-label">🎛️ 显示设置</div>
+      <div class="toggle-row"><span>完整模式</span><button class="toggle on" id="tog-density"
+          onclick="toggleDensity()"></button></div>
+      <div class="toggle-row"><span>情绪预警</span><button class="toggle on" id="tog-alert"
+          onclick="toggleAlert()"></button></div>
+      <div class="toggle-row"><span>反信息茧房</span><button class="toggle on" id="tog-bubble"
+          onclick="toggleBubble()"></button></div>
+    </div>
+  </aside>
+
+  <!-- ==========================================
+       右侧简报区
+  ========================================== -->
+  <main class="main">
+    <div class="main-header">
+      <h2>全网全量 AI 情报简报</h2>
+      <p style="margin-top:4px; font-size: 14px; color: var(--gray-500);">📅 2026-04-08 01:36 CST &nbsp;|&nbsp; 👤 刘总导演
+        &nbsp;|&nbsp; 📡 <span id="sourceCount" style="font-weight:bold; color:var(--blue-500);">3</span> 源在线并轨分析</p>
+      <div class="role-hint" id="roleHint">🎯 当前视角: <strong>📋 AI产品经理 (心理学背景)</strong> — 侧重产品决策、竞品分析、用户洞察</div>
+    </div>
+
+    <!-- ==================== 模块 1：⚡ 置顶区 ==================== -->
+    <div class="b-card tier-s">
+      <div class="card-top">
+        <div style="display:flex; flex-direction:column; gap:4px; max-width:85%;">
+          <div class="card-title" style="margin-bottom:0;">🚨 【S级·紧急】Anthropic Claude Code 源代码泄露事件 —— 最新处理结果</div>
+          <span class="tier-badge s">S级重磅</span>
+        </div>
+        <a href="https://techcrunch.com/2026/04/01/anthropic-claude-leak" target="_blank" class="source-link">查看原文
+          🔗</a>
+      </div>
+
+      <div class="card-score-bar">
+        <span style="font-family: monospace; font-weight: 600; color: var(--red);">Score: <span
+            id="master-score">0.94</span></span>
+        <div class="score-track">
+          <div class="score-fill" id="master-bar" style="width:94%; background:var(--red);"></div>
+        </div>
+      </div>
+
+      <div class="card-detail">
+        <div class="alert-box alert-red">
+          <strong>CAUTION</strong><br>
+          这是 AI 行业有史以来首次核心编程工具的源代码级泄露事件。虽然 Anthropic 定性为“人为错误”而非安全漏洞，但其影响涉及知识产权、供应链安全、竞品情报、监管政策等多个维度。
+        </div>
+
+        <h4>📌 事件时间线</h4>
+        <table>
+          <tr>
+            <th style="width:25%;">时间</th>
+            <th>事件</th>
+          </tr>
+          <tr>
+            <td>2026-03-31</td>
+            <td>Anthropic 发布 npm 包 <code>@anthropic-ai/claude-code</code> v2.1.88，误包含 <code>.map</code> 调试文件</td>
+          </tr>
+          <tr>
+            <td>数小时内</td>
+            <td>安全研究员 Chaofan Shou 发现该 source map 指向公开的 Cloudflare R2 存储桶</td>
+          </tr>
+          <tr>
+            <td>当天</td>
+            <td>完整源码 (约 1,906 个文件 / 512,000 行 TypeScript) 被大规模下载与镜像</td>
+          </tr>
+          <tr>
+            <td>2026-04-01</td>
+            <td>Anthropic 紧急下架受影响 npm 版本，发布官方声明</td>
+          </tr>
+          <tr>
+            <td>2026-04-02~04</td>
+            <td>Anthropic 向 GitHub 发出 DMCA 版权下架请求，影响数千个仓库</td>
+          </tr>
+          <tr>
+            <td>2026-04-07</td>
+            <td>部分误伤仓库恢复访问；开发者社区出现 Python/Rust "洁净室" 重写版本</td>
+          </tr>
+        </table>
+
+        <h4>🔬 1. 技术底层：该事件的技术本质是什么？</h4>
+        <p><strong>根因：</strong>这是一起经典的 CI/CD 发布流程配置错误。在 npm 打包时，开发环境的 Source Map 文件未被排除。<br><strong>泄露内容深度：</strong></p>
+        <ul>
+          <li>✅ Claude Code 的完整 Agent Loop 架构 (工具调用链、多智能体编排)</li>
+          <li>✅ System Prompt (系统提示词) 全文</li>
+          <li>✅ 权限模型 (Permission Model) 与沙箱逻辑</li>
+          <li>❌ 未泄露：Claude 底层模型权重、用户数据、API 密钥</li>
+        </ul>
+        <div class="alert-box alert-purple">
+          <strong>IMPORTANT - PM 关键判断：</strong><br>
+          泄露的是“工具层架构”而非“模型层核心”。这意味着竞品可以复制 Claude Code 的交互范式和工程架构，但无法复制其底层智能。真正的护城河并未被攻破。
+        </div>
+
+        <h4>⚔️ 2. 行业博弈：对竞品的冲击分析</h4>
+        <table>
+          <tr>
+            <th style="width:25%;">竞品</th>
+            <th style="width:55%;">冲击维度</th>
+            <th style="width:20%;">影响评估</th>
+          </tr>
+          <tr>
+            <td>钉钉 AI</td>
+            <td>可深度学习 Claude Code 的工具调度与上下文管理架构</td>
+            <td>🟠 中等</td>
+          </tr>
+          <tr>
+            <td>飞书 Agent</td>
+            <td>泄露的多智能体编排逻辑可被直接借鉴</td>
+            <td>🟠 中等</td>
+          </tr>
+          <tr class="highlight-row">
+            <td><strong>授客 AI / 国内 AI 编程工具</strong></td>
+            <td><strong>"洁净室"重写版本可能被竞争对手迅速集成，缩小与我们的功能差距</strong></td>
+            <td><strong style="color:var(--red);">🔴 高危</strong></td>
+          </tr>
+          <tr>
+            <td>Cursor / GitHub Copilot</td>
+            <td>同类 AI 编程工具可逆向优化自身 Agent Loop</td>
+            <td>🟠 中等</td>
+          </tr>
+        </table>
+
+        <div id="sentiment-section">
+          <h4>🧠 3. 【心理情绪预警】社交媒体情绪分析</h4>
+          <div class="alert-box alert-orange">
+            <strong>WARNING - 情绪预警等级：🟠 橙色 (中高关注)</strong><br>
+            综合监测抖音、小红书、Twitter 评论区情绪，当前舆情呈现“技术狂欢 + 安全焦虑”的双峰分布。
+          </div>
+
+          <div class="sentiment-panel">
+            <h5 style="margin-bottom: 12px; color: var(--gray-600);">📊 实时网民情绪画像</h5>
+            <div class="sentiment-row"><span class="emoji">😲</span><span class="label">震惊</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:40%; background:var(--orange)"></div>
+              </div><span class="pct">40%</span>
+            </div>
+            <div class="sentiment-row"><span class="emoji">📚</span><span class="label">复盘</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:35%; background:var(--blue-500)"></div>
+              </div><span class="pct">35%</span>
+            </div>
+            <div class="sentiment-row"><span class="emoji">😰</span><span class="label">焦虑</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:15%; background:var(--red)"></div>
+              </div><span class="pct">15%</span>
+            </div>
+            <div class="sentiment-row"><span class="emoji">🤣</span><span class="label">娱乐</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:10%; background:var(--green)"></div>
+              </div><span class="pct">10%</span>
+            </div>
+          </div>
+
+          <div class="alert-box alert-blue">
+            <strong>心理学解读 (PM视角)：</strong><br>
+            当前舆情处于“好奇-兴奋”阶段的衰退期，逐步向“理性复盘”阶段过渡。从心理学角度，这符合“刺激-适应-分析”的典型认知处理链。<strong>关键风险：</strong>未来数周内若出现基于泄露代码的真实安全攻击，舆情将瞬间转入“恐慌-愤怒”模式。
+          </div>
+        </div>
+
+        <h4>🎯 4. 产品建议：PM 应该立即采取的行动</h4>
+        <table>
+          <tr>
+            <th style="width:15%;">优先级</th>
+            <th>行动项</th>
+            <th style="width:20%;">负责角色</th>
+          </tr>
+          <tr>
+            <td><span class="badge-p0">P0</span></td>
+            <td><strong>内部安全自查：</strong>检查自有产品的 npm 发布流程，确认环境变量未泄露。</td>
+            <td>DevOps</td>
+          </tr>
+          <tr>
+            <td><span class="badge-p0">P0</span></td>
+            <td><strong>竞品架构复盘：</strong>组织技术团队研读泄露的 Agent Loop 架构，提炼可借鉴设计。</td>
+            <td>技术 Lead</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--orange);">P1</strong></td>
+            <td><strong>安全白皮书：</strong>主动发布安全透明度报告，利用竞品事故窗口建立信任差异化。</td>
+            <td>PM / 市场</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--green);">P2</strong></td>
+            <td><strong>用户沟通：</strong>准备 FAQ 和客服话术，主动传递“我们的安全实践”。</td>
+            <td>客户成功</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+
+    <!-- ==================== 模块 2：📰 B 级常规动态 ==================== -->
+    <div style="margin: 40px 0 16px; font-size: 1.2rem; font-weight: 700; color: var(--gray-800);">📋 B 级行业简讯</div>
+
+    <!-- 用 b-cards-container 把所有 B 级新闻包起来，隔离 Flex 排版污染 -->
+    <div id="b-cards-container" style="display: flex; flex-direction: column;">
+      <!-- B1 -->
+      <div class="b-card tier-b">
+        <div class="card-top">
+          <div style="display:flex; flex-direction:column; gap:4px; max-width:85%;">
+            <div class="card-title" style="margin-bottom:0;">B1. OpenAI 估值 8520 亿 + "ChatGPT 超级应用" 发布</div>
+            <span class="tier-badge b">Score: 0.78</span>
+          </div>
+          <a href="https://36kr.com/p/openai-valuation" target="_blank" class="source-link">查看原文 🔗</a>
+        </div>
+        <div class="card-detail">
+          <p>OpenAI 完成新一轮融资（估值 8520 亿美元），同时推出整合聊天/编码/搜索/Agent 的 ChatGPT 超级应用。另外完成 1220 亿美元融资轮，考虑 2026 Q4 IPO。</p>
+          <div class="pm-take"><strong class="dynamic-role-name">PM</strong> <strong>一句话：</strong> 超级应用 = 流量黑洞。OpenAI
+            正在从"工具"变"平台"，国内类似产品需警惕被"一站式体验"降维打击。</div>
+        </div>
+      </div>
+      <!-- B2 -->
+      <div class="b-card tier-b">
+        <div class="card-top">
+          <div style="display:flex; flex-direction:column; gap:4px; max-width:85%;">
+            <div class="card-title" style="margin-bottom:0;">B2. 中国大模型调用量连续五周超美</div>
+            <span class="tier-badge b">Score: 0.72</span>
+          </div>
+          <a href="https://web.okjike.com/" target="_blank" class="source-link">查看原文 🔗</a>
+        </div>
+        <div class="card-detail">
+          <p>阿里千问 3.6 系列登顶全球 AI 调用量榜首，中国大模型周调用量连续五周超过美国。</p>
+          <div class="pm-take"><strong class="dynamic-role-name">PM</strong> <strong>一句话：</strong> 中国 AI
+            正完成从"追赶者"到"应用端领跑者"的切换，需关注国内生态的独特需求与迭代速度。</div>
+        </div>
+      </div>
+      <!-- B3 -->
+      <div class="b-card tier-b">
+        <div class="card-top">
+          <div style="display:flex; flex-direction:column; gap:4px; max-width:85%;">
+            <div class="card-title" style="margin-bottom:0;">B3. 微软 Copilot 多模型协同 + "仅供娱乐"条款争议</div>
+            <span class="tier-badge b">Score: 0.68</span>
+          </div>
+          <a href="https://techcrunch.com/" target="_blank" class="source-link">查看原文 🔗</a>
+        </div>
+        <div class="card-detail">
+          <p>Copilot 支持 GPT + Claude 多模型协作工作流，但使用条款中出现"仅供娱乐"措辞，引发行业哗然。</p>
+          <div class="pm-take"><strong class="dynamic-role-name">PM</strong> <strong>一句话：</strong> 免责条款暴露核心矛盾——AI
+            公司想让用户依赖产品干活，又不想为产出负责。这是设计信任体系时的灵魂问题。</div>
+        </div>
+      </div>
+      <!-- B4 -->
+      <div class="b-card tier-b">
+        <div class="card-top">
+          <div style="display:flex; flex-direction:column; gap:4px; max-width:85%;">
+            <div class="card-title" style="margin-bottom:0;">B4. OpenClaw（"龙虾"）智能体爆出 155 个安全漏洞</div>
+            <span class="tier-badge b">Score: 0.81</span>
+          </div>
+          <a href="https://www.cnnvd.org.cn/" target="_blank" class="source-link">查看原文 🔗</a>
+        </div>
+        <div class="card-detail">
+          <p>CNNVD 通报 155 个漏洞（含超危/高危），已致制造业企业生产停摆及数据泄露。</p>
+          <div class="pm-take"><strong class="dynamic-role-name">PM</strong> <strong>一句话：</strong> Agent
+            工具正进入"野蛮生长后的安全清算期"。集成第三方 Agent 时必须建立安全评估 checklist。</div>
+        </div>
+      </div>
+      <!-- B5 -->
+      <div class="b-card tier-b">
+        <div class="card-top">
+          <div style="display:flex; flex-direction:column; gap:4px; max-width:85%;">
+            <div class="card-title" style="margin-bottom:0;">B5. OpenAI 发布《智能时代产业政策》白皮书</div>
+            <span class="tier-badge b">Score: 0.62</span>
+          </div>
+          <a href="https://openai.com/blog/" target="_blank" class="source-link">查看原文 🔗</a>
+        </div>
+        <div class="card-detail">
+          <p>4月6日发布 13 页政策提案，涉及"机器人税"、四天工作制、公共财富基金等社会影响议题。</p>
+          <div class="pm-take"><strong class="dynamic-role-name">PM</strong> <strong>一句话：</strong> OpenAI
+            从"技术公司"转型"政策参与者"。AI 产品未来将面临更多合规约束，需提前规划合规性设计。</div>
+        </div>
+      </div>
+      <!-- B6 -->
+      <div class="b-card tier-b">
+        <div class="card-top">
+          <div style="display:flex; flex-direction:column; gap:4px; max-width:85%;">
+            <div class="card-title" style="margin-bottom:0;">B6. Anthropic 扩大 Google/Broadcom TPU 算力合作</div>
+            <span class="tier-badge b">Score: 0.58</span>
+          </div>
+          <a href="https://36kr.com/" target="_blank" class="source-link">查看原文 🔗</a>
+        </div>
+        <div class="card-detail">
+          <p>源码泄露后 Anthropic 并未收缩，反而加大基础设施投入。Uber 也开始采用 Amazon AI 芯片。</p>
+          <div class="pm-take"><strong class="dynamic-role-name">PM</strong> <strong>一句话：</strong>
+            "泄露归泄露，业务继续猛冲"——用行动证明事件定性为"流程事故"而非"系统崩溃"。</div>
+        </div>
+      </div>
+      <!-- B7 -->
+      <div class="b-card tier-b">
+        <div class="card-top">
+          <div style="display:flex; flex-direction:column; gap:4px; max-width:85%;">
+            <div class="card-title" style="margin-bottom:0;">B7. 【反向破圈】AI 安全标准化提速</div>
+            <span class="tier-badge b">Score: 0.65</span>
+          </div>
+          <a href="https://www.isaca.org/" target="_blank" class="source-link">查看原文 🔗</a>
+        </div>
+        <div class="card-detail">
+          <p>中国组建"人工智能安全标准工作组"（WG9）；ISACA 报告显示超半数企业不具备 AI "紧急制动"能力。</p>
+          <div class="pm-take"><strong class="dynamic-role-name">PM</strong> <strong>一句话（反向观点）：</strong>
+            安全标准化可能短期增加合规成本，但长期是建立用户信任的必经之路。</div>
+        </div>
+      </div>
+    </div>
+    <!-- B 级容器结束 -->
+
+    <!-- ==================== 模块 3：🧭 避坑指南 ==================== -->
+    <div class="b-card tier-g" style="border-left: 4px solid var(--green);">
+      <div class="card-title">🧭 总结区 · 《总导演·今日避坑指南》</div>
+      <p style="margin-bottom: 16px; color: var(--gray-600);">💡 刘总导演，以下是今天最需要关注的三个“坑”和三个“机会”：</p>
+
+      <div class="guide-grid">
+        <div class="guide-item risk">
+          <h5>🔴 供应链安全坑</h5>
+          <p>Claude Code 泄露根因是 CI/CD 配置疏忽。立即检查团队发布流水线，确认 .map / .env 等文件不会进入生产包。</p>
+        </div>
+        <div class="guide-item risk">
+          <h5>🔴 Agent 集成安全坑</h5>
+          <p>OpenClaw 155 个漏洞警示——不要盲目集成开源工具。引入前要求安全团队完成漏洞扫描 + 权限最小化评审。</p>
+        </div>
+        <div class="guide-item risk">
+          <h5>🔴 品牌信任坑</h5>
+          <p>微软 Copilot "仅供娱乐"条款是反面教材。用户协议中每一个字都会被放大解读，在法务和产品间找平衡点。</p>
+        </div>
+
+        <div class="guide-item opp">
+          <h5>🟢 架构学习窗口</h5>
+          <p>Claude Code 51.2 万行代码是免费的"Agent教科书"。建议复盘 Memory Architecture 和 Tool Dispatch 设计。</p>
+        </div>
+        <div class="guide-item opp">
+          <h5>🟢 安全信任差异化</h5>
+          <p>竞品出事就是你建立信任的最佳时机。做 AI 编程/Agent 产品，现在发布透明度报告将获得超额关注。</p>
+        </div>
+        <div class="guide-item opp">
+          <h5>🟢 国产 AI 应用势头</h5>
+          <p>中国大模型调用量超美，用户接受度和使用频率已到新高。加快迭代节奏，抓住用户增长红利期。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 模块 4：🧩 反信息茧房 ==================== -->
+    <div class="bubble-break" id="bubbleBreak">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;">
+        <h3 style="font-size:1rem; color:var(--gray-900);">🧩 认知破局：反信息茧房</h3>
+        <span
+          style="font-size:12px; color:var(--purple); background:#f9f0ff; padding:2px 8px; border-radius:4px;">Anti-Bubble</span>
+      </div>
+      <div class="bubble-item">
+        <h4 style="margin:0 0 4px; font-size:14px; color:var(--gray-800);">量子计算突破：IBM 发布 1000+ 量子比特处理器</h4>
+        <p>量子纠错码取得关键进展，有望在 3~5 年内实现"量子优势"对特定 AI 优化问题的实用化。跨界思考：量子计算将如何重塑密码学和 AI 模型训练？</p>
+        <span class="contra-tag">🔀 跨界领域: 量子计算</span>
+      </div>
+      <div class="bubble-item">
+        <h4 style="margin:0 0 4px; font-size:14px; color:var(--gray-800);">脑机接口公司 Neuralink 完成首例人体临床试验数据发布</h4>
+        <p>受试者通过意念控制完成复杂计算机操作，信号解码延迟降至 50ms。跨界思考：BCI 技术与 AI 的融合是否会催生新的人机交互范式？</p>
+        <span class="contra-tag">🔀 跨界领域: 脑机接口</span>
+      </div>
+    </div>
+
+    <!-- ==================== 模块 5：☁️ 全网热词云 (新加入) ==================== -->
+    <div class="word-cloud-section" id="wordCloudSection">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;">
+        <h3 style="font-size:1rem; color:var(--gray-900);">☁️ 全网底噪：热点词云扫描</h3>
+        <span
+          style="font-size:12px; color:var(--blue-500); background:var(--blue-50); padding:2px 8px; border-radius:4px;">Word
+          Cloud</span>
+      </div>
+      <p style="font-size: 13px; color: var(--gray-500); margin-bottom: 16px;">
+        系统已隐式抓取并分析了其余 412 条次级行业快讯。以下是当前 24 小时内的行业“底噪”高频词汇，点击感知趋势温度：
+      </p>
+      <!-- 词云渲染容器 -->
+      <div class="word-cloud-container" id="wordCloudContainer">
+        <!-- 词汇将由底部的 JS 引擎自动注入排版 -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==========================================
+       授权扫码弹窗层
+  ========================================== -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <h3 style="font-size: 1.1rem; text-align: center; margin-bottom: 8px; color: var(--gray-900);">账号授权接入</h3>
+      <p style="font-size: 0.85rem; color: var(--gray-500); text-align: center;">请使用 <span id="modalPlatform"
+          style="font-weight:600; color:var(--blue-500);">App</span> 扫码完成 OAuth2.0 授权</p>
+
+      <!-- 点击这个二维码区域，模拟扫码成功的动作 -->
+      <div class="qr-placeholder" onclick="simulateAuthSuccess()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z" />
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M6.75 6.75h.75v.75h-.75v-.75zM6.75 16.5h.75v.75h-.75v-.75zM16.5 6.75h.75v.75h-.75v-.75zM13.5 13.5h.75v.75h-.75v-.75zM13.5 19.5h.75v.75h-.75v-.75zM19.5 13.5h.75v.75h-.75v-.75zM19.5 19.5h.75v.75h-.75v-.75zM16.5 16.5h.75v.75h-.75v-.75z" />
+        </svg>
+        <span>(点击此处模拟扫码)</span>
+      </div>
+
+      <ul style="font-size: 0.75rem; color: var(--gray-500); padding-left: 20px; margin-top: 16px; line-height: 1.7;">
+        <li>允许读取账号公开动态，用于生成个性化简报权重。</li>
+        <li>建立跨端通道，允许向您的手机推送每日 AI 简报。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       交互逻辑引擎 (单文件内置)
+  ========================================== -->
+  <script>
+    // ==========================================
+    // 核心升级：模拟大模型动态生成引擎 (Mock LLM Inference Engine)
+    // ==========================================
+    function generateDynamicComment(newsText, role) {
+      const text = newsText.toLowerCase();
+      let context = 'general';
+
+      if (text.includes('估值') || text.includes('融资') || text.includes('ipo') || text.includes('投资')) context = 'finance';
+      else if (text.includes('调用量') || text.includes('登顶') || text.includes('红利')) context = 'market';
+      else if (text.includes('条款') || text.includes('政策') || text.includes('白皮书') || text.includes('标准')) context = 'compliance';
+      else if (text.includes('漏洞') || text.includes('停摆') || text.includes('安全')) context = 'security';
+      else if (text.includes('算力') || text.includes('芯片') || text.includes('tpu') || text.includes('架构')) context = 'tech_core';
+
+      const prompts = {
+        pm: {
+          finance: "资本动作往往加速商业化。国内类似产品需警惕被超级大厂'一站式体验'降维打击。",
+          market: "这标志着行业从'追赶'到'应用领跑'的切换，我们要立刻关注国内生态的独特需求并调整原型。",
+          compliance: "这暴露了平台与用户的核心矛盾。未来产品将面临更多合规约束，需提前规划合规性设计流程。",
+          security: "AI工具正进入'安全清算期'。我们在集成第三方能力时，必须建立严格的体验与安全评估体系。",
+          tech_core: "底层算力/架构的跃升意味着前端功能可以做得更重，产品路线图需要考虑接入更高阶的 API。",
+          general: "该动态直接影响我们的产品交互决策，建议组织团队进行场景推演。"
+        },
+        investor: {
+          finance: "估值锚点已定。需重点关注此次资本动作对二级市场同类标的、以及我们投资组合的资金虹吸效应。",
+          market: "调用量暴增意味着商业化渗透率拐点已现，接下来重点关注算力链及下游应用层的 ARR (经常性收入) 增长。",
+          compliance: "政策监管落地将加速行业洗牌，合规成本的上升将为头部企业建立新的护城河壁垒。",
+          security: "安全事故频发催生了'AI安全防御'的蓝海市场，相关初创企业估值有望迎来溢价周期。",
+          tech_core: "基础设施依然是最大的吸金兽。巨头持续加码，硬件与算力供应商将获得最确定的业绩增长。",
+          general: "需重新评估该事件对整个赛道投融资环境和退出逻辑的长期影响。"
+        },
+        tech: {
+          finance: "资本充裕使其能招募顶尖人才并堆砌算力，我们需要在特定垂直领域建立自己的技术专精壁垒。",
+          market: "高并发调用对推理端架构提出极高挑战，近期需优化分布式推理效率及算力功耗比。",
+          compliance: "为满足合规要求，架构设计上需立即增加更多的数据脱敏、不可篡改审计日志和可解释性模块。",
+          security: "这是严重的警示。CI/CD 流水线必须强制集成自动化漏洞扫描与第三方依赖项审查。",
+          tech_core: "硬件/架构的演进可能导致现有算力集群面临淘汰风险，需提前预研异构算力兼容方案。",
+          general: "建议立刻组织技术团队深度拆解该事件背后的技术实现路径，评估技术债风险。"
+        },
+        security: {
+          finance: "充裕的资金将加速其功能迭代，但快速扩张往往伴随代码审计的滞后，系统脆弱性可能上升。",
+          market: "用户基数和调用量的激增意味着攻击面成倍扩大，需建立更稳健的流量清洗与异常检测体系。",
+          compliance: "合规是最后底线。需对标最新的产业政策，完善企业数据分类分级与越权访问保护制度。",
+          security: "典型的安全反面教材。需立即开展内部红蓝对抗演练，提升漏洞挖掘与应急响应修复能力。",
+          tech_core: "底层物理算力的供应链安全不容忽视，需防范硬件级后门、侧信道攻击及数据越界风险。",
+          general: "任何新事件都存在潜在的滥用风险，需从黑客攻击者视角进行全面的威胁建模推演。"
+        }
+      };
+      return prompts[role][context] || prompts[role]['general'];
+    }
+
+    // ==========================================
+    // 执行器：当用户切换角色时触发
+    // ==========================================
+    function onRoleChange(role) {
+      const labels = {
+        'pm': '📋 AI产品经理 (心理学背景)',
+        'tech': '⚙️ 技术负责人',
+        'investor': '💰 投资人',
+        'security': '🛡️ 安全分析师'
+      };
+      document.getElementById('roleHint').innerHTML = `🎯 当前视角: <strong>${labels[role]}</strong> — 动态已为您自动侧重相关视角`;
+      const roleNames = { 'pm': 'PM', 'tech': '技术总监', 'investor': '投资人', 'security': '安全专家' };
+
+      document.querySelectorAll('.b-card.tier-b').forEach((card) => {
+        const newsTitle = card.querySelector('.card-title').innerText;
+        const newsSummary = card.querySelector('p').innerText;
+        const fullNewsText = newsTitle + " " + newsSummary;
+        const dynamicComment = generateDynamicComment(fullNewsText, role);
+        const pmTakeEl = card.querySelector('.pm-take');
+        pmTakeEl.innerHTML = `<strong>${roleNames[role]} 视角判断：</strong> ${dynamicComment}`;
+      });
+      showToast(`系统已按 [${labels[role]}] 重新生成全网深度点评`);
+    }
+
+    // ==========================================
+    // 权重计算联动与智能重排
+    // ==========================================
+    function updateScore(key, val) {
+      const v = (val / 100).toFixed(1);
+      document.getElementById(`val-${key}`).innerText = v;
+
+      const wSec = document.getElementById('w-sec').value / 100;
+      const wProd = document.getElementById('w-prod').value / 100;
+      const wPsy = document.getElementById('w-psy').value / 100;
+
+      const masterScore = (wSec * 0.5 + wProd * 0.3 + wPsy * 0.2 + 0.1).toFixed(2);
+      const finalMaster = Math.min(0.99, Math.max(0.85, masterScore));
+      document.getElementById('master-score').innerText = finalMaster;
+      document.getElementById('master-bar').style.width = (finalMaster * 100) + '%';
+
+      const bNewsFeatures = [
+        { id: 'B1', sec: 0.2, prod: 0.9, psy: 0.7, base: 0.4 },
+        { id: 'B2', sec: 0.1, prod: 0.8, psy: 0.6, base: 0.4 },
+        { id: 'B3', sec: 0.6, prod: 0.5, psy: 0.9, base: 0.3 },
+        { id: 'B4', sec: 1.0, prod: 0.2, psy: 0.4, base: 0.3 },
+        { id: 'B5', sec: 0.5, prod: 0.3, psy: 0.5, base: 0.3 },
+        { id: 'B6', sec: 0.3, prod: 0.8, psy: 0.2, base: 0.4 },
+        { id: 'B7', sec: 0.9, prod: 0.2, psy: 0.6, base: 0.3 }
+      ];
+
+      // ✅ 关键修复：这里的算法只在专门的 b-cards-container 内部生效
+      const bCards = document.querySelectorAll('#b-cards-container .b-card.tier-b');
+
+      bCards.forEach((card, index) => {
+        const feature = bNewsFeatures[index];
+        if (!feature) return;
+
+        const dynamicScore = (feature.base + (feature.sec * wSec * 0.4) + (feature.prod * wProd * 0.4) + (feature.psy * wPsy * 0.2)).toFixed(2);
+        const finalScore = Math.min(0.98, Math.max(0.50, dynamicScore));
+
+        const badge = card.querySelector('.tier-badge');
+        if (badge) {
+          badge.innerText = 'Score: ' + finalScore;
+          if (finalScore >= 0.80) {
+            badge.style.backgroundColor = '#fff1f0';
+            badge.style.color = 'var(--red)';
+            badge.style.border = '1px solid #ffccc7';
+          } else {
+            badge.style.backgroundColor = 'var(--blue-50)';
+            badge.style.color = 'var(--blue-500)';
+            badge.style.border = 'none';
+          }
+        }
+        card.style.order = Math.floor((1 - finalScore) * 100);
+      });
+    }
+
+    // ==========================================
+    // 社交账号扫码与订阅逻辑
+    // ==========================================
+    let currentAuthPlatform = '';
+
+    function handleConnect(platform) {
+      currentAuthPlatform = platform;
+      const platformNames = { wechat: '微信', douyin: '抖音', xiaohongshu: '小红书' };
+      document.getElementById('modalPlatform').innerText = platformNames[platform] || 'App';
+      document.getElementById('authModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('authModal').classList.remove('active');
+    }
+
+    function simulateAuthSuccess() {
+      const platform = currentAuthPlatform;
+      if (!platform) return;
+
+      closeModal();
+
+      const btn = document.getElementById(`btn-${platform}`);
+      const idEl = document.getElementById(`id-${platform}`);
+
+      btn.innerText = '拉取数据中...';
+      btn.style.opacity = '0.7';
+
+      setTimeout(() => {
+        btn.innerText = '✓ 订阅已开启';
+        btn.style.background = 'var(--green)';
+        btn.style.opacity = '1';
+
+        const mockIds = {
+          wechat: '刘总导演·AI洞察 (跨端推送已就绪)',
+          douyin: '@Insight_Director (偏好已同步)',
+        };
+        idEl.innerText = mockIds[platform] || '已绑定';
+        idEl.style.color = 'var(--green)';
+
+        showToast(`✅ ${document.getElementById('modalPlatform').innerText} 授权成功！跨端简报推送通道已建立。`);
+      }, 800);
+    }
+
+    // ==========================================
+    // 情报源解析与添加逻辑
+    // ==========================================
+    function addSource() {
+      const input = document.getElementById('newSourceInput');
+      let url = input.value.trim();
+      if (!url) return;
+
+      let domainName = url;
+      try {
+        if (!url.startsWith('http')) url = 'https://' + url;
+        const urlObj = new URL(url);
+        domainName = urlObj.hostname.replace('www.', '');
+      } catch (e) { }
+
+      const container = document.getElementById('sourceTags');
+      const tag = document.createElement('span');
+      tag.className = 'source-tag';
+      tag.style.animation = 'fadeIn .3s ease';
+      tag.innerHTML = `<span class="dot"></span>${domainName}<span class="new-badge">New</span><span class="remove" onclick="removeSource(this)">×</span>`;
+      container.appendChild(tag);
+
+      input.value = '';
+      updateSourceCount();
+
+      const btn = document.querySelector('.add-btn');
+      const oldText = btn.innerText;
+      btn.innerText = '抓取中...';
+      btn.style.opacity = '0.7';
+      setTimeout(() => {
+        btn.innerText = oldText;
+        btn.style.opacity = '1';
+        showToast(`✅ 已成功接入并开始解析新情报源: ${domainName}`);
+      }, 1000);
+    }
+
+    function removeSource(el) {
+      const tag = el.closest('.source-tag');
+      tag.remove();
+      updateSourceCount();
+    }
+
+    function updateSourceCount() {
+      const count = document.querySelectorAll('#sourceTags .source-tag').length;
+      const countEl = document.getElementById('sourceCount');
+      if (countEl) countEl.innerText = count;
+    }
+
+    // ==========================================
+    // 显示开关
+    // ==========================================
+    function toggleDensity() {
+      const btn = document.getElementById('tog-density');
+      btn.classList.toggle('on');
+      const isCompact = !btn.classList.contains('on');
+      document.querySelectorAll('.card-detail').forEach(el => {
+        el.style.display = isCompact ? 'none' : 'block';
+      });
+      showToast(isCompact ? '📄 已切换为精简模式' : '📋 已切换为完整模式');
+    }
+
+    function toggleAlert() {
+      const btn = document.getElementById('tog-alert');
+      btn.classList.toggle('on');
+      const show = btn.classList.contains('on');
+      document.getElementById('sentiment-section').style.display = show ? 'block' : 'none';
+      showToast(show ? '🟠 情绪预警已开启' : '⚪ 情绪预警已关闭');
+    }
+
+    function toggleBubble() {
+      const btn = document.getElementById('tog-bubble');
+      btn.classList.toggle('on');
+      const show = btn.classList.contains('on');
+      document.getElementById('bubbleBreak').style.display = show ? 'block' : 'none';
+      showToast(show ? '🧩 认知破局模块已开启' : '关闭模块');
+    }
+
+    // ==========================================
+    // 新增：动态热词云渲染器
+    // ==========================================
+    function renderWordCloud() {
+      // 模拟从全网抓取的词汇及其权重 (权重越高，字越大)
+      const words = [
+        { text: 'AGI', weight: 9 }, { text: '多模态', weight: 8 }, { text: '算力霸权', weight: 7 },
+        { text: '隐私计算', weight: 6 }, { text: '开源模型', weight: 8 }, { text: 'SaaS商业化', weight: 5 },
+        { text: 'Agent生态', weight: 9 }, { text: '具身智能', weight: 6 }, { text: 'GPU短缺', weight: 7 },
+        { text: '红队测试', weight: 5 }, { text: '知识库RAG', weight: 8 }, { text: '越狱攻击', weight: 4 },
+        { text: '端侧大模型', weight: 7 }, { text: '长文本', weight: 6 }, { text: 'AI立法', weight: 5 },
+        { text: 'Scaling Law', weight: 8 }, { text: '合成数据', weight: 6 }, { text: '超级对齐', weight: 5 }
+      ];
+
+      // 词汇颜色库
+      const colors = ['var(--blue-500)', 'var(--blue-600)', 'var(--purple)', 'var(--green)', 'var(--orange)', 'var(--red)', 'var(--gray-600)', 'var(--gray-800)'];
+
+      const container = document.getElementById('wordCloudContainer');
+      if (!container) return;
+
+      let html = '';
+      // 随机打乱数组，让词云排版看起来更自然
+      const shuffled = words.sort(() => 0.5 - Math.random());
+
+      shuffled.forEach(w => {
+        // 动态计算字体大小 (基础12px + 权重差值)
+        const fontSize = 12 + (w.weight - 3) * 3;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const opacity = 0.6 + (w.weight / 10) * 0.4;
+        const fontWeight = w.weight > 6 ? 700 : 500;
+
+        html += `<span class="word-item" style="font-size: ${fontSize}px; color: ${color}; opacity: ${opacity}; font-weight: ${fontWeight}; padding: 4px 8px;" onclick="showToast('全网热度指数：${w.weight * 10}%')">${w.text}</span>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // Toast 提示
+    function showToast(msg) {
+      const existing = document.querySelector('.toast');
+      if (existing) existing.remove();
+      const t = document.createElement('div');
+      t.className = 'toast'; t.innerText = msg;
+      document.body.appendChild(t);
+      setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 2000);
+    }
+
+    // 页面加载完成后，自动执行一次渲染词云
+    window.onload = function () {
+      renderWordCloud();
+    };
+  </script>
+</body>
+
+</html>
